@@ -360,7 +360,7 @@
 
     <!-- Gesture Type Friendly Names -->
     <string name="gesture_double_tap">Double Tap</string>
-    <string name="gesture_long_press">Long Press</string>
+    <string name="gesture_long_press">Long Tap</string>
     <string name="gesture_triple_tap">Triple Tap</string>
     <string name="gesture_swipe_up">Swipe Up</string>
     <string name="gesture_swipe_down">Swipe Down</string>
@@ -375,4 +375,23 @@
 
     <!-- Quick Settings Tile -->
     <string name="qs_tile_label">CTS</string>
+
+    <!-- Circle Actions (action registry) -->
+    <string name="section_circle_actions">Circle Actions</string>
+    <string name="entry_circle_actions_title">Actions</string>
+    <string name="entry_circle_actions_desc">Enable or disable engines and tools</string>
+    <string name="title_actions_settings">Circle Actions</string>
+    <string name="hint_actions_settings">Enable or disable the actions available in the search overlay. At least one search engine must stay enabled.</string>
+    <string name="section_web_engines">Web engines</string>
+    <string name="section_text_actions">Text actions</string>
+    <string name="section_scanners">Scanners</string>
+    <string name="action_web_engine_desc">Show this engine as a search tab</string>
+    <string name="action_dictionary_label">Dictionary</string>
+    <string name="action_dictionary_desc">Look up a circled word in an offline dictionary</string>
+    <string name="action_read_aloud_label">Read Aloud</string>
+    <string name="action_read_aloud_desc">Speak the circled text with on-device text-to-speech</string>
+    <string name="action_copy_text_desc">Copy recognized text to the clipboard</string>
+    <string name="action_qr_scan_desc">Scan QR and barcodes inside the selection</string>
+    <string name="label_coming_soon">Coming soon</string>
+    <string name="toast_keep_one_engine">Keep at least one search engine enabled</string>
 </resources>
