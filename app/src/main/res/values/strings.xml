@@ -360,7 +360,7 @@
 
     <!-- Gesture Type Friendly Names -->
     <string name="gesture_double_tap">Double Tap</string>
-    <string name="gesture_long_press">Long Tap</string>
+    <string name="gesture_long_press">Long Press</string>
     <string name="gesture_triple_tap">Triple Tap</string>
     <string name="gesture_swipe_up">Swipe Up</string>
     <string name="gesture_swipe_down">Swipe Down</string>
