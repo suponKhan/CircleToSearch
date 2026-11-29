@@ -7,29 +7,28 @@
 
 <!-- ---------- Badges ---------- -->
   <div align="center">
-    <!-- <img alt="License" src="https://img.shields.io/badge/License-Apache%202.0-blue.svg?style=flat-square"> -->
-    <!-- <img alt="Downloads" src="https://img.shields.io/github/downloads/AKS-Labs/CircleToSearch/total?color=c3e7ff&style=flat-square"> -->
-    <img alt="Last commit" src="https://img.shields.io/github/last-commit/AKS-Labs/CircleToSearch?color=c3e7ff&style=flat-square">
-    <img alt="Repo size" src="https://img.shields.io/github/repo-size/AKS-Labs/CircleToSearch?color=c3e7ff&style=flat-square">
-    <!-- <img alt="Stars" src="https://img.shields.io/github/stars/AKS-Labs/CircleToSearch?color=c3e7ff&style=flat-square"> -->
+    <!-- <img alt="License" src="https://img.shields.io/badge/License-GPL--3.0-blue.svg?style=flat-square"> -->
+    <img alt="Last commit" src="https://img.shields.io/github/last-commit/suponKhan/CircleToSearch?color=c3e7ff&style=flat-square">
+    <img alt="Repo size" src="https://img.shields.io/github/repo-size/suponKhan/CircleToSearch?color=c3e7ff&style=flat-square">
+    <!-- <img alt="Stars" src="https://img.shields.io/github/stars/suponKhan/CircleToSearch?color=c3e7ff&style=flat-square"> -->
     <br>
 
 
 
 
-  <img src="https://hits.sh/github.com/AKS-Labs/CircleToSearch.svg?style=for-the-badge&label=Page%20Views&extraCount=360&color=ff3f6f&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJzdmctaWNvbiIgc3R5bGU9IndpZHRoOiAxZW07IGhlaWdodDogMWVtO3ZlcnRpY2FsLWFsaWduOiBtaWRkbGU7ZmlsbDojZmZmZmZmO292ZXJmbG93OiBoaWRkZW47IiB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiB2ZXJzaW9uPSIxLjEiPjxwYXRoIGQ9Ik01MTIgMzg0YTEyOCAxMjggMCAwIDAtMTI4IDEyOCAxMjggMTI4IDAgMCAwIDEyOCAxMjggMTI4IDEyOCAwIDAgMCAxMjgtMTI4IDEyOCAxMjggMCAwIDAtMTI4LTEyOG0wIDM0MS4zMzMzMzNhMjEzLjMzMzMzMyAyMTMuMzMzMzMzIDAgMCAxLTIxMy4zMzMzMzMtMjEzLjMzMzMzMyAyMTMuMzMzMzMzIDIxMy4zMzMzMzMgMCAwIDEgMjEzLjMzMzMzMy0yMTMuMzMzMzMzIDIxMy4zMzMzMzMgMjEzLjMzMzMzMyAwIDAgMSAyMTMuMzMzMzMzIDIxMy4zMzMzMzMgMjEzLjMzMzMzMyAyMTMuMzMzMzMzIDAgMCAxLTIxMy4zMzMzMzMgMjEzLjMzMzMzM20wLTUzMy4zMzMzMzNDMjk4LjY2NjY2NyAxOTIgMTE2LjQ4IDMyNC42OTMzMzMgNDIuNjY2NjY3IDUxMmM3My44MTMzMzMgMTg3LjMwNjY2NyAyNTYgMzIwIDQ2OS4zMzMzMzMgMzIwczM5NS41Mi0xMzIuNjkzMzMzIDQ2OS4zMzMzMzMtMzIwYy03My44MTMzMzMtMTg3LjMwNjY2Ny0yNTYtMzIwLTQ2OS4zMzMzMzMtMzIweiIgZmlsbD0iIi8%2BPC9zdmc%2B&labelColor=870b2a"/>
+  <img src="https://hits.sh/github.com/suponKhan/CircleToSearch.svg?style=for-the-badge&label=Page%20Views&extraCount=360&color=ff3f6f&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGNsYXNzPSJzdmctaWNvbiIgc3R5bGU9IndpZHRoOiAxZW07IGhlaWdodDoxZW07dmVydGljYWwtYWxpZ246bWlkZGxlO2ZpbGw6I2ZmZmZmZjtvdmVyZmxvdzpoaWRkZW47IiB2aWV3Qm94PSIwIDAgMTAyNCAxMDI0IiB2ZXJzaW9uPSIxLjEiPjxwYXRoIGQ9Ik01MTIgMzg0YTEyOCAxMjggMTI4IDAgMCAwLTEyOCAxMjggMTI4IDEyOCAwIDAgMCAxMjggMTI4IDEyOCAxMjggMCAwIDAgMTI4LTEyOCAxMjggMTI4IDAgMCAwLTEyOC0xMjhtMCAzNDEuMzMzMzMzYTIxMy4zMzMzMzMgMjEzLjMzMzMzMyAwIDEgMS0yMTMuMzMzMzMzLTIxMy4zMzMzMzMgMjEzLjMzMzMzMyAyMTMuMzMzMzMzIDAgMCAxIDIxMy4zMzMzMzMtMjEzLjMzMzMzMyAyMTMuMzMzMzMzIDIxMy4zMzMzMzMgMCAwIDEgMjEzLjMzMzMzMyAyMTMuMzMzMzMzIDIxMy4zMzMzMzMgMjEzLjMzMzMzMyAwIDAgMS0yMTMuMzMzMzMzIDIxMy4zMzMzMzNtMC01MzMuMzMzMzMzQzI5OC42NjY2NjcgMTkyIDExNi40OCAzMjQuNjkzMzMzIDQyLjY2NjY2NyA1MTJjNzMuODEzMzMzIDE4Ny4zMDY2NjcgMjU2IDMyMCA0NjkuMzMzMzMzIDMyMHMzOTUuNTItMTMyLjY5MzMzMyA0NjkuMzMzMzMzLTMyMGMtNzMuODEzMzMzLTE4Ny4zMDY2NjctMjU2LTMyMC00NjkuMzMzMzMzLTMyMHoiIGZpbGw9IiIvPjwvc3ZnPg%3D%3D&labelColor=870b2a"/>
 
 
 
-<a href="https://github.com/AKS-Labs/CircleToSearch/releases">
+<a href="https://github.com/suponKhan/CircleToSearch/releases">
 
-  <img src="https://img.shields.io/github/downloads/AKS-Labs/CircleToSearch/total?color=ff9500&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPmRvd25sb2FkPC90aXRsZT48cGF0aCBkPSJNNSwyMEgxOVYxOEg1TTE5LDlIMTVWM0g5VjlINUwxMiwxNkwxOSw5WiIgZmlsbD0id2hpdGUiIC8+PC9zdmc+&labelColor=a6660d"/>
+  <img src="https://img.shields.io/github/downloads/suponKhan/CircleToSearch/total?color=ff9500&style=for-the-badge&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPmRvd25sb2FkPC90aXRsZT48cGF0aCBkPSJNNSwyMEgxOVYxOEg1TTE5LDlIMTVWM0g5VjlINUwxMiwxNkwxOSw5WiIgZmlsbD0id2hpdGUiIC8+PC9zdmc+&labelColor=a6660d"/>
 
 </a>
 
-<a href="https://github.com/AKS-Labs/CircleToSearch/stargazers">
+<a href="https://github.com/suponKhan/CircleToSearch/stargazers">
 
-  <img src="https://img.shields.io/github/stars/AKS-Labs/CircleToSearch?color=ffff00&style=for-the-badge&labelColor=a1a116&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPnN0YXI8L3RpdGxlPjxwYXRoIGQ9Ik0xMiwxNy4yN0wxOC4xOCwyMUwxNi41NCwxMy45N0wyMiw5LjI0TDE0LjgxLDguNjJMMTIsMkw5LjE5LDguNjJMMiw5LjI0TDcuNDUsMTMuOTdMNS44MiwyMUwxMiwxNy4yN1oiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg=="/>
+  <img src="https://img.shields.io/github/stars/suponKhan/CircleToSearch?color=ffff00&style=for-the-badge&labelColor=a1a116&logo=data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PHRpdGxlPnN0YXI8L3RpdGxlPjxwYXRoIGQ9Ik0xMiwxNy4yN0wxOC4xOCwyMUwxNi41NCwxMy45N0wyMiw5LjI0TDE0LjgxLDguNjJMMTIsMkw5LjE5LDguNjJMMiw5LjI0TDcuNDUsMTMuOTdMNS44MiwyMUwxMiwxNy4yN1oiIGZpbGw9IndoaXRlIiAvPjwvc3ZnPg=="/>
 
 </a>
 </div>
@@ -42,6 +41,14 @@
   <img alt="material" src="https://custom-icon-badges.demolab.com/badge/material%20you-lightblue?style=for-the-badge&logocolor=333&logo=material-you"/>
 </div>
 </div>
+
+---
+
+> [!IMPORTANT]
+> **This is the actively maintained continuation of CircleToSearch.**
+> Original app by [AKS-Labs](https://github.com/AKS-Labs/CircleToSearch) (GPL-3.0 — full credit to the original author).
+> All development, releases and the roadmap now live here, maintained by **[@suponKhan](https://github.com/suponKhan)**.
+> 🧭 **Roadmap:** the app is growing into a modular **chip system** — OCR, offline TTS read-aloud, offline dictionary, on-device AI and much more. See [`docs/MODULE_CHIP_SYSTEM.md`](docs/MODULE_CHIP_SYSTEM.md).
 
 ---
 ## 🎯 What is Circle To Search?
@@ -97,28 +104,33 @@ Think of it as having Google Lens, Bing Visual Search, Yandex, and TinEye all in
 
 ---
 
+## 🧭 Roadmap — the Module Chip System
 
+The next releases turn the app into a **platform**: every capability becomes a *chip* in the overlay, and chips compose into pipelines.
+
+| Wave | What lands | Milestones |
+| --- | --- | --- |
+| **Core actions** | Dictionary (offline StarDict) · Read Aloud (system + neural on-device TTS) · audited Copy · QR | M1–M6, in review now |
+| **Text intelligence** | ★ OCR Studio (OCR-only module) · ★ OCR + local TTS · Translate (offline) · Summarize · Converters | M7–M9 |
+| **AI core** | ★ Ask AI · on-device small LLMs (MediaPipe/llama.cpp) · system AI (AICore) · ★ cloud BYOK incl. FreeLLMAPI localhost preset | M10–M14 |
+| **Vision & automation** | Color picker · math lens · annotate/redact · per-app profiles · chains ("OCR → Translate → Speak") · Tasker/webhooks | M15–M19 |
+| **Platform** | Plugin SDK (external + JS chips) · in-app chip catalog · history library · Wear OS | M20+ |
+
+Full details, architecture and the complete 40+ module brainstorm: **[`docs/MODULE_CHIP_SYSTEM.md`](docs/MODULE_CHIP_SYSTEM.md)**
+
+---
 
 ## 📥 **Get Circle To Search**
 
 <div align="center">
     <p align="center">
-  <a href="https://github.com/AKS-Labs/CircleToSearch/releases">
+  <a href="https://github.com/suponKhan/CircleToSearch/releases">
     <img alt="Get it on GitHub" src="https://user-images.githubusercontent.com/69304392/148696068-0cfea65d-b18f-4685-82b5-329a330b1c0d.png" height="80px">
   </a>
-  <a href="https://f-droid.org/packages/com.akslabs.circletosearch/">
-    <img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-         alt="Get it on F-Droid"
-         height="80">
-  </a>
-  <a href="https://play.google.com/store/apps/details?id=com.akslabs.circletosearch">
-    <img alt='Get it on Google Play'
-         src='https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png'
-         height="80" />
-  </a>
-  
+
   <br>
   <p><strong>• 🔓 Open Source    • 🚀 Ready to Use</strong></p>
+  <p><em>arm64-v8a + armeabi-v7a APKs on every release · IzzyOnDroid listing planned</em></p>
 </div>
 
 ---
@@ -145,16 +157,19 @@ Think of it as having Google Lens, Bing Visual Search, Yandex, and TinEye all in
 
 ## 🤝 **Community**
 
-- 🐛 **Bug reports:** [GitHub Issues](https://github.com/AKS-Labs/CircleToSearch/issues)
-- 💡 **Feature requests:** [GitHub Issues](https://github.com/AKS-Labs/CircleToSearch/issues)
-- 👨‍💻 **Contribute:** Fork and submit pull requests
+- 🐛 **Bug reports:** [GitHub Issues](https://github.com/suponKhan/CircleToSearch/issues)
+- 💡 **Feature requests:** [GitHub Issues](https://github.com/suponKhan/CircleToSearch/issues)
+- 🧩 **Roadmap discussion:** [GitHub Discussions](https://github.com/suponKhan/CircleToSearch/discussions)
+- 👨‍💻 **Contribute:** Fork and submit pull requests — good first issues are tagged in the tracker
 - ⭐ Star the repo
-* 💬 Join the [AKS-Labs Telegram group](https://t.me/AKSLabs)
-* ☕ Maybe [**Donate**](https://github.com/sponsors/AKS-Labs), if you can.
-
 
 ---
 
+## 🙏 Credits & License
+
+- **Original app:** [AKS-Labs/CircleToSearch](https://github.com/AKS-Labs/CircleToSearch) — thank you for building the foundation.
+- This continuation is licensed **GPL-3.0**, same as the original; all upstream copyright notices are preserved.
+
 <p align="center">
-  Made with ❤️ by <a href="https://github.com/akslabs">AKSLabs</a>
+  Maintained by <a href="https://github.com/suponKhan">@suponKhan</a> · Originally by <a href="https://github.com/akslabs">AKS-Labs</a>
 </p>
