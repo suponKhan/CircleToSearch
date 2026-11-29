@@ -21,10 +21,6 @@ package com.akslabs.circletosearch.data
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.MenuBook
-import androidx.compose.material.icons.filled.QrCode
-import androidx.compose.material.icons.filled.RecordVoiceOver
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.akslabs.circletosearch.R
@@ -44,9 +40,14 @@ enum class ActionGroup { WEB_ENGINES, TEXT_ACTIONS, SCANNERS }
 /**
  * A modular action that can appear in the Circle to Search overlay.
  *
- * Web search engines, the planned Dictionary and Read Aloud chips and the
- * copy/scan tools all implement this interface so they can be enabled,
- * disabled and grouped from a single registry (see [ActionRegistry]).
+ * Web search engines implement this directly; every text/scanner action is a
+ * Module Chip System chip exposed through
+ * [com.akslabs.circletosearch.chip.ChipAction] (see
+ * [com.akslabs.circletosearch.chip.ChipRegistry]). The M1 placeholder
+ * objects (DictionaryAction, ReadAloudAction, CopyTextAction, QrScanAction)
+ * were superseded by real chips with identical ids ("dict.lookup",
+ * "tts.read", "copy.text", "qr.scan"), so ActionPreferences keys and user
+ * toggles carry over unchanged.
  */
 interface CircleAction {
     /** Stable preference key, e.g. "web.google", "dict.lookup", "tts.read". */
@@ -73,44 +74,4 @@ data class WebSearchAction(val engine: SearchEngine) : CircleAction {
     override val icon: ImageVector get() = Icons.Default.Search
     override val group: ActionGroup get() = ActionGroup.WEB_ENGINES
     override val capabilities: Set<Capability> get() = setOf(Capability.SCREENSHOT)
-}
-
-/** OCR a word and look it up in an offline StarDict dictionary (wired in M3). */
-object DictionaryAction : CircleAction {
-    override val id: String = "dict.lookup"
-    override val labelRes: Int = R.string.action_dictionary_label
-    override val descriptionRes: Int = R.string.action_dictionary_desc
-    override val icon: ImageVector = Icons.Default.MenuBook
-    override val group: ActionGroup = ActionGroup.TEXT_ACTIONS
-    override val capabilities: Set<Capability> = setOf(Capability.SCREENSHOT, Capability.OCR_WORD_BOUNDS)
-}
-
-/** OCR the selection and speak it with on-device TTS (wired in M4/M5). */
-object ReadAloudAction : CircleAction {
-    override val id: String = "tts.read"
-    override val labelRes: Int = R.string.action_read_aloud_label
-    override val descriptionRes: Int = R.string.action_read_aloud_desc
-    override val icon: ImageVector = Icons.Default.RecordVoiceOver
-    override val group: ActionGroup = ActionGroup.TEXT_ACTIONS
-    override val capabilities: Set<Capability> = setOf(Capability.SCREENSHOT, Capability.OCR_WORD_BOUNDS)
-}
-
-/** The existing copy-text flow, registered as a module (wired in M3). */
-object CopyTextAction : CircleAction {
-    override val id: String = "copy.text"
-    override val labelRes: Int = R.string.label_copy_text
-    override val descriptionRes: Int = R.string.action_copy_text_desc
-    override val icon: ImageVector = Icons.Default.ContentCopy
-    override val group: ActionGroup = ActionGroup.TEXT_ACTIONS
-    override val capabilities: Set<Capability> = setOf(Capability.SCREENSHOT, Capability.OCR_WORD_BOUNDS)
-}
-
-/** The existing QR scan flow, registered as a module (wired in M3). */
-object QrScanAction : CircleAction {
-    override val id: String = "qr.scan"
-    override val labelRes: Int = R.string.label_scan_qr
-    override val descriptionRes: Int = R.string.action_qr_scan_desc
-       override val icon: ImageVector = Icons.Default.QrCode
-    override val group: ActionGroup = ActionGroup.SCANNERS
-    override val capabilities: Set<Capability> = setOf(Capability.SCREENSHOT)
 }

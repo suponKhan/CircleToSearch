@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ /*
+  ~  * Copyright (C) 2025 AKS-Labs (original author)
+  ~  *
+  ~  * This program is free software: you can redistribute it and/or modify
+  ~  * it under the terms of the GNU General Public License as published by
+  ~  * the Free Software Foundation, either version 3 of the License, or
+  ~  * (at your option) any later version.
+  ~  *
+  ~  * This program is distributed in the hope that it will be useful,
+  ~  * but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  ~  * GNU General Public License for more details.
+  ~  *
+  ~  * You should have received a copy of the GNU General Public License
+  ~  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  ~  */
+  -->
+
+<!--
+    Strings for the Module Chip System (wave 1 chips) and the Read Aloud
+    overlay bar. Kept in a dedicated resource file so the main strings.xml
+    stays untouched.
+-->
+<resources>
+
+    <!-- Chips: registry + privacy tiers -->
+    <string name="action_ocr_extract_label">OCR Studio</string>
+    <string name="action_ocr_extract_desc">Extract clean text from the screen with on-device OCR</string>
+    <string name="chip_tier_offline">On-device</string>
+    <string name="chip_tier_device_model">Local AI model</string>
+    <string name="chip_tier_system_ai">System AI</string>
+    <string name="chip_tier_cloud">Cloud (opt-in)</string>
+
+    <!-- Shared chip status -->
+    <string name="chip_status_ocr_running">Reading the screen\u2026</string>
+    <string name="ocr_error_no_image">Nothing selected to scan</string>
+    <string name="ocr_error_empty">No text found in the selection</string>
+
+    <!-- Read Aloud (tts.read) -->
+    <string name="tts_status_starting">Starting text-to-speech\u2026</string>
+    <string name="tts_status_reading">Reading\u2026</string>
+    <string name="tts_status_paused">Paused</string>
+    <string name="tts_status_done">Finished reading</string>
+    <string name="tts_error_no_text">No text found to read</string>
+    <string name="tts_error_unavailable">No text-to-speech engine is available</string>
+    <string name="cd_read_aloud_play">Resume reading</string>
+    <string name="cd_read_aloud_pause">Pause reading</string>
+    <string name="cd_read_aloud_stop">Stop reading</string>
+
+    <!-- Dictionary (dict.lookup) -->
+    <string name="dict_error_no_word">No word found to look up</string>
+    <string name="dict_error_no_provider">No offline dictionary installed yet</string>
+    <string name="dict_error_not_found">No definition found for this word</string>
+
+    <!-- Copy Clean (copy.text) -->
+    <string name="copy_done">Text copied</string>
+    <string name="copy_error_no_text">No text found to copy</string>
+
+    <!-- QR Scan (qr.scan) -->
+    <string name="qr_error_none">No QR code found in the selection</string>
+</resources>
