@@ -49,13 +49,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.akslabs.circletosearch.R
+import com.akslabs.circletosearch.chip.ChipAction
 import com.akslabs.circletosearch.data.ActionGroup
 import com.akslabs.circletosearch.data.ActionRegistry
 import com.akslabs.circletosearch.data.CircleAction
@@ -63,10 +63,14 @@ import com.akslabs.circletosearch.data.WebSearchAction
 import com.akslabs.circletosearch.utils.ActionPreferences
 
 /**
- * Circle Actions settings: per-action enable/disable toggles, generated
- * from [ActionRegistry] and grouped by [ActionGroup]. Web engines are live
- * in M1; the remaining actions show as "Coming soon" until their milestone
- * wires them into the overlay.
+ * Circle Actions settings: per-action enable/disable toggles, generated from
+ * [ActionRegistry] and grouped by [ActionGroup].
+ *
+ * Every action is live: web engines filter the overlay tab row, and the
+ * Module Chip System chips (OCR Studio, Dictionary, Read Aloud, Copy Clean,
+ * QR Scan) run in the overlay and pipelines. Chip rows show their privacy
+ * tier ([com.akslabs.circletosearch.chip.ChipTier]) next to the
+ * description, e.g. "Look up a circled word ... - On-device".
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -133,7 +137,6 @@ fun ActionsSettingsScreen(onDismissRequest: () -> Unit) {
                 ActionToggleItem(
                     action = action,
                     checked = action.id in enabledIds,
-                    available = true,
                     onCheckedChange = { setEnabled(action, it) }
                 )
             }
@@ -145,7 +148,6 @@ fun ActionsSettingsScreen(onDismissRequest: () -> Unit) {
                 ActionToggleItem(
                     action = action,
                     checked = action.id in enabledIds,
-                    available = action is WebSearchAction,
                     onCheckedChange = { setEnabled(action, it) }
                 )
             }
@@ -157,7 +159,6 @@ fun ActionsSettingsScreen(onDismissRequest: () -> Unit) {
                 ActionToggleItem(
                     action = action,
                     checked = action.id in enabledIds,
-                    available = action is WebSearchAction,
                     onCheckedChange = { setEnabled(action, it) }
                 )
             }
@@ -169,18 +170,22 @@ fun ActionsSettingsScreen(onDismissRequest: () -> Unit) {
 private fun ActionToggleItem(
     action: CircleAction,
     checked: Boolean,
-    available: Boolean,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    val description = stringResource(action.descriptionRes) +
-            if (!available) " • " + stringResource(R.string.label_coming_soon) else ""
+    val tierText = (action as? ChipAction)
+        ?.chip?.tier?.labelRes
+        ?.let { stringResource(it) }
+    val description = if (tierText != null) {
+        stringResource(action.descriptionRes) + " - " + tierText
+    } else {
+        stringResource(action.descriptionRes)
+    }
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .alpha(if (available) 1f else 0.6f)
             .clip(RoundedCornerShape(20.dp))
-            .clickable(enabled = available) { onCheckedChange(!checked) }
+            .clickable { onCheckedChange(!checked) }
             .padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -216,7 +221,6 @@ private fun ActionToggleItem(
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
-            enabled = available,
             colors = SwitchDefaults.colors(
                 checkedThumbColor = MaterialTheme.colorScheme.primary,
                 checkedTrackColor = MaterialTheme.colorScheme.primaryContainer
