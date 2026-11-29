@@ -35,7 +35,6 @@ import com.akslabs.circletosearch.chip.tts.TtsSpeaker
 import com.akslabs.circletosearch.data.ActionGroup
 import com.akslabs.circletosearch.data.Capability
 import com.akslabs.circletosearch.ocr.TesseractEngine
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
@@ -72,7 +71,9 @@ class ReadAloudChip : Chip {
     override val capabilities: Set<Capability> =
         setOf(Capability.SCREENSHOT, Capability.OCR_WORD_BOUNDS)
 
-    override fun run(ctx: ChipContext): Flow<ChipEvent> = callbackFlow(Channel.UNLIMITED) {
+    // callbackFlow(capacity) was removed in kotlinx.coroutines 1.9; the default
+    // BUFFERED channel comfortably holds progress/status/sentence events.
+    override fun run(ctx: ChipContext): Flow<ChipEvent> = callbackFlow {
         // -- 1. Resolve the text to speak -------------------------------------
         val fromPipeline = ctx.payload.textOrNull
         val text: String = if (!fromPipeline.isNullOrBlank()) {
