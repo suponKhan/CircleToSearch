@@ -157,6 +157,7 @@ import com.akslabs.circletosearch.data.SearchEngine
 import com.akslabs.circletosearch.ui.components.FriendlyMessageBubble
 import com.akslabs.circletosearch.ui.components.searchWithGoogleLens
 import com.akslabs.circletosearch.ui.theme.OverlayGradientColors
+import com.akslabs.circletosearch.utils.ActionPreferences
 import com.akslabs.circletosearch.utils.FriendlyMessageManager
 import com.akslabs.circletosearch.utils.ImageSearchUploader
 import com.akslabs.circletosearch.utils.ImageUtils
@@ -253,13 +254,23 @@ fun CircleToSearchScreen(
             ordered
         }
     }
-    val searchEngines = preferredOrder
-    
+
     // Copy Mode internal state
     var isCopyMode by remember { mutableStateOf(false) }
 
     // Support Settings Sheet
     var showSettingsScreen by remember { mutableStateOf(false) }
+
+    // Circle Actions (M1): filter the engine tab row by the per-action toggles
+    // set in ActionsSettingsScreen, while preserving the saved order computed
+    // above. Re-keyed on showSettingsScreen so toggles made in the stacked
+    // Actions sheet apply as soon as the settings close. With default settings
+    // (all engines enabled) this list is equal to preferredOrder, i.e. the
+    // behaviour is unchanged.
+    val actionPreferences = remember { ActionPreferences(context) }
+    val searchEngines = remember(preferredOrder, showSettingsScreen) {
+        actionPreferences.enabledWebEngines(preferredOrder)
+    }
 
     // Friendly Message State
     var friendlyMessage by remember { mutableStateOf("") }
@@ -856,7 +867,7 @@ fun CircleToSearchScreen(
                                         }
                                 )
                              }
-                        }
+                         }
                     }
                 }
             }

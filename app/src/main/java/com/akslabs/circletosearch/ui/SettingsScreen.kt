@@ -53,21 +53,28 @@ fun SettingsScreen(
     onDismissRequest: () -> Unit
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    
+
+    var showActions by remember { mutableStateOf(false) }
+
+    // Circle Actions sheet, stacked above this one when opened from the entry row
+    if (showActions) {
+        ActionsSettingsScreen(onDismissRequest = { showActions = false })
+    }
+
     var showFriendlyMessages by remember { mutableStateOf(uiPreferences.isShowFriendlyMessages()) }
     val initialOrderString = uiPreferences.getSearchEngineOrder()
     val allEngines = SearchEngine.values()
-    
+
     // Parse order from preferences or use default
     val engineOrder = remember {
         val preferredNames = initialOrderString?.split(",") ?: emptyList()
         val ordered = mutableListOf<SearchEngine>()
-        
+
         // Add existing engines in preferred order
         preferredNames.forEach { name ->
             allEngines.find { it.name == name }?.let { ordered.add(it) }
         }
-        
+
         // Add any remaining engines
         allEngines.forEach { engine ->
             if (!ordered.contains(engine)) ordered.add(engine)
@@ -104,12 +111,12 @@ fun SettingsScreen(
                 ),
                 color = MaterialTheme.colorScheme.onSurface
             )
-            
+
             Spacer(modifier = Modifier.height(24.dp))
 
             // General Section
             SettingsSectionHeader(title = stringResource(R.string.general))
-            
+
             SettingsToggleItem(
                 title = stringResource(R.string.setting_friendly_messages_title),
                 subtitle = stringResource(R.string.setting_friendly_messages_subtitle),
@@ -123,7 +130,7 @@ fun SettingsScreen(
             UnifiedSearchMethodSelector(uiPreferences = uiPreferences)
 
             Spacer(modifier = Modifier.height(24.dp))
-            
+
             // Explanatory Note
             Surface(
                 color = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.3f),
@@ -147,6 +154,58 @@ fun SettingsScreen(
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
                         lineHeight = 16.sp,
                         modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+
+            // Circle Actions Section
+            SettingsSectionHeader(title = stringResource(R.string.section_circle_actions))
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(20.dp))
+                    .clickable { showActions = true },
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f)
+            ) {
+                Row(
+                    modifier = Modifier.padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Surface(
+                        modifier = Modifier.size(48.dp),
+                        shape = RoundedCornerShape(14.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Tune,
+                            contentDescription = null,
+                            modifier = Modifier
+                                .padding(12.dp)
+                                .size(24.dp),
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.width(16.dp))
+
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.entry_circle_actions_title),
+                            style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold)
+                        )
+                        Text(
+                            text = stringResource(R.string.entry_circle_actions_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    Icon(
+                        imageVector = Icons.Default.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -246,9 +305,9 @@ fun SettingsToggleItem(
                 tint = MaterialTheme.colorScheme.onPrimaryContainer
             )
         }
-        
+
         Spacer(modifier = Modifier.width(16.dp))
-        
+
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
@@ -260,7 +319,7 @@ fun SettingsToggleItem(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        
+
         Switch(
             checked = checked,
             onCheckedChange = onCheckedChange,
@@ -292,7 +351,7 @@ fun EngineOrderItem(
             style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
             modifier = Modifier.weight(1f)
         )
-        
+
         IconButton(
             onClick = onMoveUp,
             enabled = !isFirst
@@ -303,7 +362,7 @@ fun EngineOrderItem(
                 tint = if (!isFirst) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.3f)
             )
         }
-        
+
         IconButton(
             onClick = onMoveDown,
             enabled = !isLast
