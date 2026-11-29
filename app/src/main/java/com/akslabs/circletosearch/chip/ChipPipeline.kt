@@ -37,8 +37,12 @@ import kotlinx.coroutines.flow.channelFlow
  */
 object ChipPipeline {
 
-    /** Convenience for the flagship chain: OCR then read aloud. */
-    const val READ_ALOUD_PIPELINE: List<String> = listOf("ocr.extract", "tts.read")
+    /**
+     * Convenience for the flagship chain: OCR then read aloud.
+     * Not `const`: `const val` only allows primitives and String, a
+     * List<String> property must be a plain `val`.
+     */
+    val READ_ALOUD_PIPELINE: List<String> = listOf("ocr.extract", "tts.read")
 
     /**
      * Runs [chipIds] in order, threading payloads.
