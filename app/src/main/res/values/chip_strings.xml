@@ -18,9 +18,9 @@
   -->
 
 <!--
-    Strings for the Module Chip System (wave 1 chips) and the Read Aloud
-    overlay bar. Kept in a dedicated resource file so the main strings.xml
-    stays untouched.
+    Strings for the Module Chip System (wave 1 + wave 2 chips) and the Read
+    Aloud overlay bar. Kept in a dedicated resource file so the main
+    strings.xml stays untouched.
 -->
 <resources>
 
@@ -59,4 +59,27 @@
 
     <!-- QR Scan (qr.scan) -->
     <string name="qr_error_none">No QR code found in the selection</string>
+
+    <!-- Wave 2: Entity grabber (text.entities) -->
+    <string name="action_entities_label">Grab entities</string>
+    <string name="action_entities_desc">Detect phone numbers, emails, links, dates, IBANs and tracking numbers in the text</string>
+    <string name="entities_error_none">No phones, emails, links or dates found</string>
+
+    <!-- Wave 2: Unit and currency converter (text.convert) -->
+    <string name="action_convert_label">Convert units</string>
+    <string name="action_convert_desc">Convert weights, lengths, volumes, temperatures, speeds and currencies found in the text</string>
+    <string name="convert_error_none">No measurable quantities found</string>
+
+    <!-- Wave 2: Transliterator (text.translit) -->
+    <string name="action_translit_label">Transliterate</string>
+    <string name="action_translit_desc">Convert Bangla text to Banglish and back (Bangla and Latin script)</string>
+
+    <!-- Wave 2: Summarizer (text.summarize) -->
+    <string name="action_summarize_label">Summarize</string>
+    <string name="action_summarize_desc">Extract the most important sentences from long text, fully offline</string>
+    <string name="summarize_error_short">The text is too short to summarize</string>
+
+    <!-- Wave 2: Pronounce (tts.word) -->
+    <string name="action_pronounce_label">Pronounce</string>
+    <string name="action_pronounce_desc">Speak one word clearly with the dictionary pronunciation hint, loopable for practice</string>
 </resources>

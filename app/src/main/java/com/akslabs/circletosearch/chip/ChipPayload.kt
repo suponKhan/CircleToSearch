@@ -19,6 +19,7 @@
 
 package com.akslabs.circletosearch.chip
 
+import com.akslabs.circletosearch.chip.text.EntityMatch
 import com.akslabs.circletosearch.ui.components.TextNode
 import com.akslabs.circletosearch.utils.QrResultWithBounds
 
@@ -26,9 +27,10 @@ import com.akslabs.circletosearch.utils.QrResultWithBounds
  * Typed result of a chip run (Chip System v2 execution contract).
  *
  * Pipelines thread a [ChipPayload] from one chip to the next: OCR produces
- * [Text] (with the raw OCR nodes attached), the dictionary chip consumes it
- * and produces [Definition], the read-aloud chip consumes any [Text] and so
- * on. Downstream chips use [textOrNull] as the generic text accessor.
+ * [Text] (with the raw OCR nodes attached), the dictionary chip consumes that
+ * and produces [Definition], the entity grabber produces [Entities] from any
+ * text, and the read-aloud chip consumes any [Text]-bearing payload. Downstream
+ * chips use [textOrNull] as the generic text accessor.
  */
 sealed interface ChipPayload {
 
@@ -67,6 +69,22 @@ sealed interface ChipPayload {
         val providerLabel: String? = null
     ) : ChipPayload
 
+    /**
+     * Structured entities found in text (wave 2, `text.entities`): phones,
+     * emails, URLs, tracking numbers, IBANs, dates — each with absolute
+     * character offsets into [sourceText] so hosts can highlight them on
+     * screen or offer tap actions (dial, mail, open).
+     */
+    data class Entities(
+        val items: List<EntityMatch>,
+        val sourceText: String = ""
+    ) : ChipPayload {
+
+        /** Pipeline-friendly one-line-per-entity view (not localised). */
+        fun plainText(): String =
+            items.joinToString("\n") { "${it.kind.name.lowercase()}: ${it.value}" }
+    }
+
     /** QR / barcode results with their bounds in the scanned bitmap. */
     data class Codes(val results: List<QrResultWithBounds>) : ChipPayload
 }
@@ -81,5 +99,6 @@ val ChipPayload.textOrNull: String?
         is ChipPayload.Ocr -> plainText()
         is ChipPayload.Definition -> term
         is ChipPayload.Codes -> results.firstOrNull()?.rawText
+        is ChipPayload.Entities -> plainText()
         ChipPayload.None -> null
     }
