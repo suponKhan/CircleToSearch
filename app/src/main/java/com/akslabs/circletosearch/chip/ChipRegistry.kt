@@ -21,9 +21,14 @@ package com.akslabs.circletosearch.chip
 
 import com.akslabs.circletosearch.chip.modules.CopyCleanChip
 import com.akslabs.circletosearch.chip.modules.DictionaryLookupChip
+import com.akslabs.circletosearch.chip.modules.EntityGrabberChip
 import com.akslabs.circletosearch.chip.modules.OcrExtractChip
+import com.akslabs.circletosearch.chip.modules.PronounceChip
 import com.akslabs.circletosearch.chip.modules.QrScanChip
 import com.akslabs.circletosearch.chip.modules.ReadAloudChip
+import com.akslabs.circletosearch.chip.modules.SummarizeChip
+import com.akslabs.circletosearch.chip.modules.TransliterateChip
+import com.akslabs.circletosearch.chip.modules.UnitConvertChip
 import com.akslabs.circletosearch.data.ActionGroup
 import com.akslabs.circletosearch.data.Capability
 import com.akslabs.circletosearch.data.CircleAction
@@ -44,15 +49,24 @@ data class ChipAction(val chip: Chip) : CircleAction {
 }
 
 /**
- * Ordered registry of every chip in the Module Chip System (wave 1).
+ * Ordered registry of every chip in the Module Chip System.
  *
- * Wave 1 ships the five chips that make the original M1 placeholders real:
+ * Wave 1 (M7–M10, PR #4) — the five chips that made the original M1
+ * placeholders real:
  *
  *  - [OcrExtractChip]       id `ocr.extract` — OCR Studio, clean text out of any screen
  *  - [DictionaryLookupChip] id `dict.lookup` — offline dictionary via [com.akslabs.circletosearch.chip.dict.DictionaryRegistry]
  *  - [ReadAloudChip]        id `tts.read` — OCR + on-device TTS with sentence events
  *  - [CopyCleanChip]        id `copy.text` — unicode-audited copy to clipboard
  *  - [QrScanChip]           id `qr.scan` — QR / barcode detection inside the selection
+ *
+ * Wave 2 text intelligence (M9, this PR) — five more, all OFFLINE:
+ *
+ *  - [EntityGrabberChip]  id `text.entities` — phones/emails/URLs/tracking/IBAN/dates
+ *  - [UnitConvertChip]    id `text.convert` — kg/mi/F-style unit math + manual-rate currency
+ *  - [TransliterateChip]  id `text.translit` — Bangla <-> Banglish
+ *  - [SummarizeChip]      id `text.summarize` — extractive TextRank summary
+ *  - [PronounceChip]      id `tts.word` — single-word speak with phonetic hint
  *
  * Later waves (Ask AI, local SLM, cloud BYOK, auto-chip router, …) append
  * here; the Actions settings screen and pipelines pick them up unchanged.
@@ -61,11 +75,18 @@ object ChipRegistry {
 
     /** Canonical, ordered list of every chip. */
     val all: List<Chip> = listOf(
+        // Wave 1 — core (M7–M10)
         OcrExtractChip(),
         DictionaryLookupChip(),
         ReadAloudChip(),
         CopyCleanChip(),
-        QrScanChip()
+        QrScanChip(),
+        // Wave 2 — text intelligence (M9)
+        EntityGrabberChip(),
+        UnitConvertChip(),
+        TransliterateChip(),
+        SummarizeChip(),
+        PronounceChip()
     )
 
     /** The same chips adapted to the M1 action contract. */

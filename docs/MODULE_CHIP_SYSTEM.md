@@ -202,6 +202,8 @@ Waves group chips by milestone. ★ = user-requested priority. Every entry: id, 
 | Pronounce | `tts.word` | 1 | Single-word speak with phonetics from the dictionary entry; loop-speak for language learners. |
 | Transliterate | `text.translit` | 1 | Bangla ↔ Banglish phonetic helpers for mixed-script users. |
 
+**Status (updated after `feature/text-intelligence`):** shipped as OFFLINE chips — `text.entities`, `text.convert` (manual rates only; the BYOK rate fetcher stays a future tier-3 chip), `text.translit`, `text.summarize` (deterministic extractive; the "deep summary" tier-3 route is future work) and `tts.word`, plus `ocr.extract` and the OCR→TTS chain from PR #4. Still open in this wave: `i18n.translate` (needs the ML Kit dependency decision) and `text.flashcards` (Anki export).
+
 ### Wave 3 — AI core *(M10–M13) — the big upgrade*
 
 | Chip | id | Tier | Job |
@@ -326,10 +328,10 @@ The maintainer's [`freellmapi-android`](https://github.com/suponKhan/freellmapi-
 ## 8. Testing & CI
 
 - **Chip contract tests** (JVM): every chip — unique id, prefs roundtrip, metadata sanity, socket types resolvable in all shipped chains.
-- **Engine tests**: StarDict fixtures (already in M2), OCR fixtures per script (eng/ben/hin/cjk/rtl), TTS engine state machine.
+- **Engine tests**: StarDict fixtures (already in M2), OCR fixtures per script (eng/ben/hin/cjk/rtl), TTS engine state machine, wave 2 text engines (entities/units/translit/summarize — shipped).
 - **Robolectric**: preferences + settings generation.
 - **Screenshot tests**: chip bar states (default, crowded, RTL, dark).
-- **CI**: extend the existing workflow — `./gradlew test lint` job on PRs (currently only APK builds), upload test reports, keep the ABI-split artifact job untouched.
+- **CI**: extend the existing workflow — `./gradlew test lint` job on PRs (currently only APK builds), upload test reports, keep the ABI-split artifact job untouched. The chip catalog check (`scripts/chip_catalog.py --check`) is the PR gate for catalog drift.
 - **Release gate**: `bench` job on release branches printing the §7 latency table from an instrumented run (device farm optional later).
 
 ---
@@ -348,15 +350,15 @@ The maintainer's [`freellmapi-android`](https://github.com/suponKhan/freellmapi-
 
 | # | Scope | Status / Branch |
 | --- | --- | --- |
-| M1 | Action registry + settings | ✅ PR #2 open (complete, awaiting review) |
-| M2 | StarDict parser + import + starter seeder | 🔵 PR #3 open |
+| M1 | Action registry + settings | ✅ merged (PR #2) |
+| M2 | StarDict parser + import + starter seeder | ✅ merged (PR #3) |
 | M3 | Dictionary chip UI + word chips + import/manage | next up |
-| M4 | TTS system engine + playback pill + settings | specced |
+| M4 | TTS system engine + playback pill + settings | ✅ engine + playback bar (PR #4); overlay pill hook = M5 polish |
 | M5 | sherpa-onnx neural TTS + voice import | specced |
-| M6 | Unicode copy audit + multi-lang OCR | specced |
-| M7 | **Chip System v2 contract + :chip-api + OCR Studio chip** | this doc |
-| M8 | OCR + local TTS chain (karaoke) | this doc |
-| M9 | Translate + Summarize + Entity grabber | this doc |
+| M6 | Unicode copy audit + multi-lang OCR | ✅ copy audit shipped (PR #4); multi-lang OCR init open |
+| M7 | **Chip System v2 contract + :chip-api + OCR Studio chip** | ✅ merged (PR #4) — contract lives in `chip/`, Gradle split deferred |
+| M8 | OCR + local TTS chain (karaoke) | ✅ shipped (PR #4): `READ_ALOUD_PIPELINE` + `SpeakRange` events; screenshot punch-out highlight remains |
+| M9 | Translate + Summarize + Entity grabber | 🔶 partial: summarize / entities / convert / translit / pronounce shipped (`feature/text-intelligence`); translate (ML Kit decision) + flashcards open |
 | M10 | AI spike: MediaPipe vs llama.cpp vs AICore + Model Manager skeleton | this doc |
 | M11 | Local SLM chip + Model Manager v1 | this doc |
 | M12 | Ask AI chip + presets | this doc |
@@ -367,7 +369,7 @@ The maintainer's [`freellmapi-android`](https://github.com/suponKhan/freellmapi-
 | M17 | Automation wave (webhook, Tasker, per-app profiles) | this doc |
 | M18 | Gesture bindings + QS tiles + cross-device | this doc |
 | M19 | History library + backup/restore | this doc |
-| M20 | Plugin SDK v1 (AIDL + JS chips) + Chip Store UI | this doc |
+| M20 | Plugin SDK v1 (AIDL + JS chips) + Chip Store UI | groundwork: catalog JSON + generator script shipped with wave 2 |
 
 ---
 
@@ -387,11 +389,15 @@ The maintainer's [`freellmapi-android`](https://github.com/suponKhan/freellmapi-
 
 ## 12. Immediate next actions
 
-- [ ] Review + merge PR #1 (spec), #2 (M1 registry), #3 (M2 StarDict)
+- [x] Review + merge PR #1 (spec), #2 (M1 registry), #3 (M2 StarDict) — done
+- [x] Merge PR #4 (chip system wave 1 + OCR Studio/Read Aloud/Copy/QR/Dictionary chips) — done
+- [x] Merge PR #5 (this master plan + README rebrand) — done
+- [x] Merge `feature/text-intelligence` (wave 2 text chips: entities / convert / translit / summarize / pronounce)
 - [ ] Branch `feature/dictionary-ui` → M3
-- [ ] Branch `feature/tts-system` → M4 (playback pill first — it unblocks both TTS chips)
+- [ ] Decide ML Kit dependency for `i18n.translate` (wave 2 leftover)
+- [ ] Branch `feature/tts-system` → M4 overlay pill polish (ReadAloudBar hook)
 - [ ] Spike PR: `spike/ai-runtimes` — load Qwen-0.5B-class model via MediaPipe on arm64, print TTFT/RAM (M10 evidence)
 - [ ] Tracking issues per wave (linked as sub-issues of the master tracking issue)
-- [ ] Rebrand sweep follow-up: `versionName 2.0.0-beta.1`, fastlane changelogs, IzzyOnDroid submission after 2.0.0
+- [ ] Rebrand sweep: `versionName 2.0.0-beta.1`, fastlane changelogs, tag `v2.0.0-beta.1`, IzzyOnDroid submission after 2.0.0
 
 *Maintained by @suponKhan · PRs welcome · GPL-3.0 · Built on the shoulders of AKS-Labs.*

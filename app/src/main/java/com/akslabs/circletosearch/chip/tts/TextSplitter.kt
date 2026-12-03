@@ -34,9 +34,11 @@ data class Sentence(
  * Splits text into speakable sentences for the Read Aloud chip.
  *
  * Rules:
- *  - Sentence enders are `. ! ? … 。 ！ ？`, optionally followed by closing
- *    quotes/brackets, and only count when followed by whitespace or the end
- *    of the text (so "3.14", "v1.2" survive).
+ *  - Sentence enders are `. ! ? … । 。 ！ ？` (the Bangla dari `।` included,
+ *    added with the wave-2 text intelligence chips so Bangla sentences
+ *    split for TTS and summarization alike), optionally followed by
+ *    closing quotes/brackets, and only count when followed by whitespace
+ *    or the end of the text (so "3.14", "v1.2" survive).
  *  - Sentences longer than 280 characters are soft-wrapped at the last
  *    punctuation or space inside the window so TTS engines get small,
  *    responsive utterances.
@@ -45,7 +47,7 @@ data class Sentence(
 object TextSplitter {
 
     private const val MAX_LEN = 280
-    private val ENDERS = charArrayOf('.', '!', '?', '\u2026', '\u3002', '\uFF01', '\uFF1F')
+    private val ENDERS = charArrayOf('.', '!', '?', '\u2026', '\u0964', '\u3002', '\uFF01', '\uFF1F')
     private val CLOSERS = charArrayOf('"', '\u201D', '\u2019', ')', ']', '\u00BB', '\u300D')
 
     fun split(text: String): List<Sentence> {

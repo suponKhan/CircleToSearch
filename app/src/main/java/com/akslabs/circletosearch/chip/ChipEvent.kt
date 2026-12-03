@@ -50,6 +50,15 @@ enum class ChipErrorCode {
     /** A pipeline referenced an unknown chip id. */
     PIPELINE_STEP_MISSING,
 
+    /** Text was scanned but contained no entities (wave 2, `text.entities`). */
+    NO_ENTITIES,
+
+    /** Text was scanned but contained no convertible quantities (wave 2, `text.convert`). */
+    NO_CONVERSIONS,
+
+    /** The text has no sentences to summarize (wave 2, `text.summarize`). */
+    NOTHING_TO_SUMMARIZE,
+
     /** Anything else. */
     UNKNOWN
 }

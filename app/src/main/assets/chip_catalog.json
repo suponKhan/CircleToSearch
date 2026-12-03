@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "chips": [
+    {
+      "id": "ocr.extract",
+      "tier": "OFFLINE",
+      "wave": 1,
+      "module": "com.akslabs.circletosearch.chip.modules.OcrExtractChip",
+      "summary": "OCR Studio: tiled Tesseract pass, clean text with per-line segments and raw nodes",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "dict.lookup",
+      "tier": "OFFLINE",
+      "wave": 1,
+      "module": "com.akslabs.circletosearch.chip.modules.DictionaryLookupChip",
+      "summary": "Offline dictionary lookup through the pluggable DictionaryProvider bridge (StarDict)",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "tts.read",
+      "tier": "OFFLINE",
+      "wave": 1,
+      "module": "com.akslabs.circletosearch.chip.modules.ReadAloudChip",
+      "summary": "Read aloud with on-device TTS, per-sentence karaoke events, pause/resume/stop",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "copy.text",
+      "tier": "OFFLINE",
+      "wave": 1,
+      "module": "com.akslabs.circletosearch.chip.modules.CopyCleanChip",
+      "summary": "Unicode-audited copy to clipboard (NFC, invisibles, ligatures, quotes)",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "qr.scan",
+      "tier": "OFFLINE",
+      "wave": 1,
+      "module": "com.akslabs.circletosearch.chip.modules.QrScanChip",
+      "summary": "Multi-resolution QR / barcode scan inside the circled selection",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "text.entities",
+      "tier": "OFFLINE",
+      "wave": 2,
+      "module": "com.akslabs.circletosearch.chip.modules.EntityGrabberChip",
+      "summary": "Phone/email/URL/tracking/IBAN/checksum/date detection with tap actions",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "text.convert",
+      "tier": "OFFLINE",
+      "wave": 2,
+      "module": "com.akslabs.circletosearch.chip.modules.UnitConvertChip",
+      "summary": "Offline unit math (kg, mi, F, mph...) plus manual-rate currency conversion",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "text.translit",
+      "tier": "OFFLINE",
+      "wave": 2,
+      "module": "com.akslabs.circletosearch.chip.modules.TransliterateChip",
+      "summary": "Bangla <-> Banglish transliteration, auto direction detection",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "text.summarize",
+      "tier": "OFFLINE",
+      "wave": 2,
+      "module": "com.akslabs.circletosearch.chip.modules.SummarizeChip",
+      "summary": "Extractive TextRank summary with original-order sentence offsets",
+      "author": "suponKhan",
+      "sizeKb": 0
+    },
+    {
+      "id": "tts.word",
+      "tier": "OFFLINE",
+      "wave": 2,
+      "module": "com.akslabs.circletosearch.chip.modules.PronounceChip",
+      "summary": "Single-word pronunciation with dictionary phonetics, loopable for practice",
+      "author": "suponKhan",
+      "sizeKb": 0
+    }
+  ]
+}
