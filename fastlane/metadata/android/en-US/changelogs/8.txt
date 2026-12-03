@@ -1,0 +1,11 @@
+2.0.0-beta.1 - the Module Chip System era begins.
+
+New in this release (all fully offline):
+- Module Chip System: circle anything and run modular chips instead of only web searches. 10 chips ship in this beta.
+- Wave 1: OCR Studio, Read Aloud (with per-sentence highlight), Copy Clean (unicode-audited clipboard), QR/barcode scan, offline dictionary lookup (StarDict format).
+- Wave 2 text intelligence: entity grabber (phones, emails, links, IBANs with checksum, tracking numbers, dates), unit and currency converter, Bangla<->Banglish transliteration, extractive summarizer, and single-word pronunciation with dictionary phonetics.
+- Bangla support: the Bangla sentence marker is now respected when splitting text for speech and summaries.
+
+Under the hood: typed chip pipeline (chips chain, e.g. OCR -> summarize -> read aloud), 51 new JVM unit tests, and a chip catalog that will power the in-app Chip Store.
+
+Project is now maintained by suponKhan (GPL-3.0; original AKS-Labs authorship fully credited).
